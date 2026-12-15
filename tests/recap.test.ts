@@ -5,6 +5,7 @@ import { ActiveNote } from "../src/obsidian/active-note";
 import { registerSummarizeCommand } from "../src/commands/summarize";
 import { generateJournalRecap } from "../src/recap/agent";
 import { DEFAULT_RECAP_OUTPUT_TYPE } from "../src/recap/defaults";
+import { DEFAULT_SETTINGS } from "../src/settings";
 
 beforeEach(() => {
 	state.contentStart = 0;
@@ -53,8 +54,18 @@ test("sends structured requests without storage and extracts message output", as
 	assert.equal(state.requests[0]?.url, "https://example.test/v1/responses");
 	const body = JSON.parse(state.requests[0]?.body as string);
 	assert.equal(body.store, false);
+	assert.equal("reasoning" in body, false);
 	assert.equal(body.input, "Diary");
 	assert.deepEqual(body.text.format, DEFAULT_RECAP_OUTPUT_TYPE);
+});
+
+test("defaults to Luna with reasoning disabled and a flexible recap length", async () => {
+	state.response.text = JSON.stringify({ output_text: '{"summary":"A day."}' });
+	await generateJournalRecap("Diary", { ...options, ...DEFAULT_SETTINGS.commandOption });
+	const body = JSON.parse(state.requests[0]?.body as string);
+	assert.equal(body.model, "gpt-6-luna");
+	assert.deepEqual(body.reasoning, { effort: "none" });
+	assert.match(body.instructions, /No minimum length/);
 });
 
 test("rejects API errors, refusals, incomplete responses, and invalid output", async () => {

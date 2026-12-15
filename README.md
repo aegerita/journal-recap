@@ -1,10 +1,10 @@
 # Journal Recap
 
-Turn a long journal entry into one personal sentence you can revisit later.
+Turn a long journal entry into a short personal recap you can revisit later.
 
 Journal Recap is an [Obsidian](https://obsidian.md/) plugin that saves an AI-generated recap in your note's **Properties**, under `summary`. Your journal entry stays intact, and the recap gives you a quick reminder of what mattered that day.
 
-The default prompt aims for a natural, diary-like sentence of about 20–35 words, with concrete details and room for mixed feelings. You choose when to generate it, then review or edit the result yourself.
+The default prompt asks for a detail or thought you’d want to remember in five years, in your own words. A fragment or two short sentences work, usually under 30 words. You choose when to generate it, then review or edit the result yourself.
 
 **Requirements:** Obsidian 1.8.7 or later on desktop, an internet connection, and an API key. The default connection uses OpenAI. API usage is billed separately from ChatGPT subscriptions.
 
@@ -80,10 +80,12 @@ You can also open the [community listing](https://obsidian.md/plugins?id=journal
 1. Sign in to the [OpenAI API platform](https://platform.openai.com/) and make sure your API account has available billing or credits.
 2. Create a key on the [API keys page](https://platform.openai.com/api-keys). OpenAI's [getting started guide](https://developers.openai.com/api/docs/quickstart) explains API-key setup.
 3. In Obsidian, open **Settings → Journal Recap** and paste the key into **API key**.
-4. For your first recap, keep **Base endpoint** at `https://api.openai.com/v1` and **Model** at the plugin default, `gpt-4o-mini`. Leave **Use custom request template** off.
+4. For your first recap, keep **Base endpoint** at `https://api.openai.com/v1` and **Model** at the plugin default, `gpt-6-luna`. Leave **Use custom request template** off.
 5. Select **Test API call**. A successful test displays when the key was tested. If you see an error, check [Troubleshooting](#troubleshooting) before continuing.
 
 The test sends a short test message rather than your journal entry. It makes a real API request and may incur a charge.
+
+GPT-6 Luna runs with reasoning disabled. Upgrading keeps your saved model. To use the new defaults, set **Model** to `gpt-6-luna` and turn off **Use custom request template**. Your custom template stays saved.
 
 ### 3. Generate your first recap
 

@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS: JournalRecapSettings = {
 		useCustomCommand: false,
 		systemPrompt: DEFAULT_RECAP_SYSTEM_PROMPT,
 		outputType: DEFAULT_RECAP_OUTPUT_TYPE,
-		model: "gpt-4o-mini",
+		model: "gpt-6-luna",
 	},
 };
 

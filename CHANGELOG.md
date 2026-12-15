@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Default to GPT-6 Luna for new installations and disable reasoning for that model. Existing model selections are preserved.
+- Update the default prompt to keep memorable details in your own words and allow shorter recaps. Custom templates remain unchanged.
+
 ## 1.0.3
 
 - Exclude frontmatter from API requests using Obsidian's parser, including unsaved frontmatter and YAML values containing `---`.

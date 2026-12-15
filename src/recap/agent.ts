@@ -22,6 +22,7 @@ export async function generateJournalRecap(
 		},
 		body: JSON.stringify({
 			model: options.model,
+			reasoning: options.model === "gpt-6-luna" ? { effort: "none" } : undefined,
 			instructions: options.systemPrompt,
 			input: journalEntry,
 			text: {
